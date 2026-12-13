@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Cost Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cloud Cost Calculator</h1>
+    <p>Unofficial estimate for AWS, Mumbai region. Not affiliated with AWS.</p>
+  </header>
+  <main>
+    <div>
+      <div class="card">
+        <label>Use for <input type="number" id="duration" min="0" value="1"></label>
+        <label>Period
+          <select id="unit">
+            <option value="1">Hours</option>
+            <option value="24">Days</option>
+            <option value="730" selected>Months</option>
+            <option value="8760">Years</option>
+          </select>
+        </label>
+        <label>Hourly resources on (hours per day) <input type="number" id="perDay" min="0" max="24" value="24"></label>
+      </div>
+      <div class="card">
+        <input type="search" id="search" placeholder="Search services, e.g. S3 or database">
+        <div class="buttons">
+          <span>Quick setup:</span>
+          <button type="button" data-preset="web">Web app</button>
+          <button type="button" data-preset="static">Static site</button>
+          <button type="button" data-preset="serverless">Serverless API</button>
+          <button type="button" data-preset="none">Clear all</button>
+        </div>
+      </div>
+      <form id="form"></form>
+    </div>
+    <aside class="card">
+      <h2>Your estimate</h2>
+      <p class="total" id="total"></p>
+      <table><tbody id="breakdown"></tbody></table>
+      <button type="button" id="csv">Download CSV</button>
+      <p class="note">Before tax. Usage amounts are per month. Some monthly free allowances are included; sign-up credits are not. Rates marked * are unverified. Other rates were collected from third-party sites in December 2026. Check AWS pricing before relying on any figure.</p>
+    </aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
